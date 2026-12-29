@@ -1,0 +1,757 @@
+/* GM2 round 16: the approved studies (DRS DEC-029 – DEC-034). Loaded after feel15.css. */
+
+/* LS25 + q28: a dial on the round plate; one pointer, the phase sign at its centre changes shape */
+.d-head .round { position: relative; row-gap: 3px; }
+.d-head .round .lbl { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } /* the dial stands where the word was; the word stays for assistive tech */
+.dl16 { position: relative; width: 22px; height: 22px; border-radius: 50%; box-shadow: inset 0 0 0 1.5px rgba(242, 239, 231, .35); }
+.dl16-t { position: absolute; left: 50%; top: 50%; width: 2px; height: 4px; margin: -11px 0 0 -1px; background: rgba(242, 239, 231, .4); transform-origin: 1px 11px; transform: rotate(var(--a)); }
+.dl16-t.on { background: var(--yellow, #F1BE00); }
+.dl16-p { position: absolute; left: 50%; top: 50%; width: 2px; height: 10px; margin: -10px 0 0 -1px; background: var(--yellow, #F1BE00); transform-origin: 1px 10px; transform: rotate(var(--a)); }
+.dl16-s { position: absolute; left: 50%; top: 50%; width: 9px; height: 9px; margin: -4.5px 0 0 -4.5px; background: var(--white, #FFF); }
+
+/* LS26: the light bar under the company whose turn it is; it hands over, never two, never none */
+.order > li { position: relative; }
+.lt16 { position: absolute; left: 0; right: 0; bottom: -6px; height: 4px; background: var(--c); transform: scaleX(0); transform-origin: 0 50%; pointer-events: none; }
+.order > li.act .lt16, .lt16.gh16 { transform: none; }
+
+/* LS09: during a rival's turn the desk's ground takes its colour; names and figures stay as they are */
+.desk { transition: background-color 180ms cubic-bezier(.16,1,.3,1); }
+.desk.rv16 .d-head { background: color-mix(in srgb, var(--rv) 24%, var(--paper, #EEEDE8)); transition: background-color 180ms cubic-bezier(.16,1,.3,1); }
+
+/* q39: the ticker line under the rival's name */
+.wait6 .wt16 { display: grid; min-width: 0; gap: 2px; }
+.wait6 .tk16 { font: 600 13px/1.2 var(--f-m, 'IBM Plex Mono', monospace); letter-spacing: .01em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-height: 16px; }
+.wait6 .tk16:not(:empty)::after { content: ''; display: inline-block; width: 7px; height: 12px; margin-left: 2px; vertical-align: -1px; background: currentColor; opacity: .55; }
+
+/* LS03: armed ghost key: a red edge and its new label until you tap again */
+.commit .btn.ghost.armed16 { box-shadow: inset 0 0 0 4px var(--red, #D7301F) !important; color: var(--red, #D7301F); }
+
+/* LS28: the bid rocker; its halves tilt toward the press; LS16: the bid bar with the cash line */
+.screen .bid9 .b14-w { align-items: stretch; }
+.screen .bid9 .b14-v { position: relative; padding-bottom: 6px; }
+.rk16 { display: grid; grid-template-rows: 1fr 1fr; width: 56px; perspective: 260px; background: var(--yellow, #F1BE00); transition: transform 90ms cubic-bezier(.16,1,.3,1); transform-origin: 50% 50%; }
+.rk16.u { transform: rotateX(14deg); } .rk16.d { transform: rotateX(-14deg); }
+.screen .bid9 .b14-w .rk16 .b-st { width: 56px; height: 28px; background: none !important; color: var(--ink, #161616) !important; box-shadow: none; display: grid; place-items: center; }
+.screen .bid9 .b14-w .rk16 .b-st + .b-st { box-shadow: inset 0 1px 0 rgba(22, 22, 22, .35); }
+.screen .bid9 .b14-w .rk16 .b-st:active { background: rgba(22, 22, 22, .12) !important; }
+.rk16 svg { width: 14px; height: 14px; }
+.bb16 { position: absolute; left: 12px; right: 12px; bottom: 5px; height: 4px; background: rgba(242, 239, 231, .22); }
+.bb16 i { position: absolute; inset: 0; background: var(--yellow, #F1BE00); transform-origin: 0 50%; }
+.bb16.over i { background: var(--red, #D7301F); }
+.bb16 u { position: absolute; top: -3px; bottom: -3px; width: 2px; margin-left: -1px; background: var(--white, #FFF); }
+.bid9.lead .bb16 i { background: var(--white, #FFF); }
+
+/* LS24: a held plant card turns toward you on its left edge and grows */
+.mk[data-n], .mk-fr > .po[data-n] { transition: transform 220ms cubic-bezier(.16,1,.3,1); }
+.mk.tw16, .mk-fr > .po.tw16 { transform: perspective(900px) rotateY(-16deg) scale(1.22); transform-origin: 0 50%; z-index: 6; position: relative; box-shadow: 10px 14px 0 rgba(22, 22, 22, .18); }
+
+/* q23: the light sweep on a plant you won */
+.mine-r .po { position: relative; overflow: hidden; }
+.sw16 { position: absolute; top: -10%; bottom: -10%; left: 0; width: 34%; pointer-events: none; background: linear-gradient(90deg, rgba(255,255,255,0), rgba(255,255,255,.42) 50%, rgba(255,255,255,0)); mix-blend-mode: soft-light; z-index: 3; }
+
+/* DEC-032 (1): your plants' fuel store sits as one row of equal slots along the foot of the card, under what the plant burns */
+.bh7 .mine-r .po-sl, .bh4.bh7 .mine-r .po-sl { display: flex !important; flex-wrap: nowrap; gap: 3px; align-self: end; align-items: center; padding: 0 8px 8px !important; grid-template-columns: none !important; }
+.bh7.ph-resources .mine-r .po-sl::before { content: 'Store'; margin-right: 4px; font: 700 10px/1 var(--f-b, 'Barlow', sans-serif); letter-spacing: .08em; text-transform: uppercase; opacity: .6; }
+.bh7 .mine-r .po-sl i { width: 20px !important; height: 20px !important; flex: none; aspect-ratio: auto; }
+.bh7 .mine-r .po-sl i .fuel { width: 15px; height: 15px; }
+.bh7.ph-resources .mine-r .po.md { grid-template-rows: auto minmax(0, 1fr) auto; }
+.bh7.ph-resources .mine-r .po-sl { grid-column: 2; grid-row: 3; }
+.ws13-sl { flex-wrap: nowrap; }
+/* the store row never widens a narrow plant card (Build/Power desk: three cards side by side) */
+.bh7 .mine-r .po, .bh7 .mine-r .po > * { min-width: 0; }
+.bh7 .mine-r .po-sl i { flex: 0 1 20px !important; min-width: 10px; aspect-ratio: 1; height: auto !important; }
+.bh7 .mine-r .po-foot { overflow: hidden; } .bh7 .mine-r .po-foot .po-ar { min-width: 10px; flex-shrink: 1; }
+
+/* LS01: "Fuel for one round" is a lever in a slot; on, the slot fills yellow */
+.rf10.lv16 { grid-template-columns: auto auto 1fr auto; }
+.rf10.lv16.on { background: var(--white, #FFF); box-shadow: inset 0 0 0 3px var(--ink, #161616); }
+.lv16-s { position: relative; width: 22px; height: 44px; background: var(--paper2, #E6E1D6); box-shadow: inset 0 0 0 2px var(--ink, #161616); overflow: hidden; }
+.lv16-s::before { content: ''; position: absolute; inset: 2px; background: var(--yellow, #F1BE00); transform: scaleY(0); transform-origin: 50% 100%; transition: transform 220ms cubic-bezier(.7,0,.2,1); }
+.lv16-s i { position: absolute; left: 3px; right: 3px; height: 16px; bottom: 3px; background: var(--ink, #161616); transition: transform 220ms cubic-bezier(.7,0,.2,1); }
+.rf10.on .lv16-s::before { transform: none; } .rf10.on .lv16-s i { transform: translateY(-22px); }
+
+/* LS13: the next empty slot of a plant that still needs fuel breathes (thin ring, 1.6 s); a filled slot stops it */
+.ws13-sl i.br16 { box-shadow: inset 0 0 0 3px var(--ink, #161616); } /* user 2026-12-10: the pulse looked blurry; a steady ink frame marks the next slot */
+@keyframes br16 { 0%, 100% { box-shadow: inset 0 0 0 1px var(--ink, #161616); } 50% { box-shadow: inset 0 0 0 3px var(--ink, #161616); } }
+
+/* LS21: conditions instead of a progress bar */
+.cd16 { list-style: none; margin: 8px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px 14px; font: 600 13px/1.2 var(--f-b, 'Barlow', sans-serif); }
+.cd16 li { display: flex; align-items: center; gap: 6px; opacity: .55; }
+.cd16 li i { width: 14px; height: 14px; box-shadow: inset 0 0 0 2px var(--ink, #161616); flex: none; }
+.cd16 li.on { opacity: 1; } .cd16 li.on i { background: var(--ink, #161616); }
+
+/* LS06: the stage instrument in Build: three slots, priced as they open */
+.st16 { display: flex; align-items: center; gap: 4px; margin: 0 0 8px; }
+.st16 span { width: 44px; height: 24px; display: grid; place-items: center; box-shadow: inset 0 0 0 1.5px var(--ink, #161616); background: repeating-linear-gradient(-45deg, transparent 0 4px, rgba(22,22,22,.12) 4px 5px); }
+.st16 span.on { background: var(--ink, #161616); color: var(--white, #FFF); }
+.st16 b { font-size: 13px; } .st16 small { margin-left: 6px; font: 700 11px/1 var(--f-b, 'Barlow', sans-serif); letter-spacing: .06em; text-transform: uppercase; opacity: .7; }
+
+/* LS07: the cash plate becomes the income plate while the payout counts */
+.bh6 .mat-cash.inc16 { background: var(--ink, #161616); color: var(--yellow, #F1BE00); } .bh6 .mat-cash.inc16 .lbl { color: var(--yellow, #F1BE00); }
+
+/* q33: the burst when a plant fires: point → square, a quarter turn, four corner angles */
+.bu16 { position: absolute; pointer-events: none; z-index: 40; }
+.bu16 b { position: absolute; left: 50%; top: 50%; width: 26px; height: 26px; background: var(--yellow, #F1BE00); box-shadow: 0 0 0 3px var(--ink, #161616); }
+.bu16 i { position: absolute; left: 50%; top: 50%; width: 18px; height: 18px; border-left: 4px solid var(--ink, #161616); border-top: 4px solid var(--ink, #161616); opacity: 0; }
+
+/* q25: the echoes of a travelling fuel unit */
+.ec16 { pointer-events: none; }
+
+/* LS05: the menu's choices as a stepped selector: the active label is black, an index bar under it */
+.mn-seg button { position: relative; background: none !important; color: rgba(22, 22, 22, .5) !important; transition: color 180ms cubic-bezier(.16,1,.3,1); }
+.mn-seg button[aria-pressed="true"] { color: var(--ink, #161616) !important; }
+.mn-seg button::after { content: ''; position: absolute; left: 12%; right: 12%; bottom: 3px; height: 4px; background: var(--ink, #161616); transform: scaleX(0); transition: transform 180ms cubic-bezier(.7,0,.2,1); }
+.mn-seg button[aria-pressed="true"]::after { transform: none; }
+
+/* LS15: in Settings and setup, the chosen field fills yellow from its centre while the old fill shrinks, both in 180 ms */
+.su-seg6 button { position: relative; isolation: isolate; }
+.su-seg6 button::before { content: ''; position: absolute; inset: 0; z-index: -1; background: var(--yellow, #F1BE00); transform: scale(0); transition: transform 180ms cubic-bezier(.16,1,.3,1); }
+.su-seg6 button[aria-checked="true"] { background: var(--white, #FFF) !important; color: var(--ink, #161616) !important; box-shadow: inset 0 0 0 2px var(--ink, #161616); }
+.su-seg6 button[aria-checked="true"]::before { transform: none; }
+
+@media (prefers-reduced-motion: reduce) { .ws13-sl i.br16 { animation: none; box-shadow: inset 0 0 0 2px var(--ink, #161616); } .lv16-s::before, .lv16-s i, .rk16, .mn-seg button::after, .su-seg6 button::before, .mk[data-n], .desk.rv16 .d-head { transition: none; } }
+.screen .pw15-foot .pw20-best { all: unset; box-sizing: border-box; margin-right: auto; min-height: 48px; padding: 0 20px; display: flex; align-items: center; font: 700 17px/1 var(--f-d); color: var(--ink); background: var(--white); box-shadow: inset 0 0 0 3px var(--ink), 4px 4px 0 var(--yellow); cursor: pointer; touch-action: manipulation; }
+.screen .pw15-foot .pw20-best:hover { box-shadow: inset 0 0 0 3px var(--ink), 6px 6px 0 var(--yellow); }
+.screen .pw15-foot .pw20-best:active { box-shadow: inset 0 0 0 3px var(--ink), 2px 2px 0 var(--yellow); transform: translate(2px, 2px); }
+.screen .pw15-foot .pw20-best:focus-visible { outline: 3px solid var(--blue); outline-offset: 4px; }
+.screen .pw15-foot .pw20-best:disabled { opacity: .4; cursor: default; transform: none; box-shadow: inset 0 0 0 3px var(--ink); }
+/* the logo is the G of the wordmark (user, 2026-12-09) */
+.h9-mt h1 .g16 { display: inline-block; width: 1.125em; height: 1.125em; vertical-align: -.145em; margin: 0 -.06em 0 -.1em; } /* the route stands exactly cap-high on the baseline; the sun rides above like a dot */
+.h9-mt h1 .g16 svg { width: 100% !important; height: 100% !important; display: block; }
+.bh7:not(.ph-resources) .mine-r .po-foot { padding: 6px 7px; gap: 4px; grid-template-columns: auto minmax(8px, 1fr) auto; }
+.bh7:not(.ph-resources) .mine-r .po-foot svg.fuel { width: 20px; height: 20px; }
+
+/* the power tally is a small plate in the map's corner, so the lit grid stays in view (user, 2026-12-09) */
+.tally.t16 { right: 16px; bottom: 16px; min-width: 0; width: 212px; padding: 10px 16px 10px; gap: 0; box-shadow: 5px 5px 0 var(--yellow); }
+.tally.t16 > b { font-size: 46px; line-height: 1; }
+.tally.t16 .lbl { font-size: 11px; }
+.tally.t16 .t-s { font-size: 13px; } .tally.t16 .t-s b { font-size: 15px; }
+.t16 .t16-sun { right: -40px; top: -40px; width: 120px; height: 120px; }
+.t16 .t16-bolt { right: 12px; top: 10px; width: 26px; height: 26px; }
+.t16 .t16-bar { height: 4px; margin-top: 7px; }
+.t16 .t16-ring { left: 14px; top: 18px; width: 56px; height: 56px; box-shadow: inset 0 0 0 3px var(--yellow); }
+.t16-coin { font-size: 22px; padding: 5px 12px; box-shadow: 0 0 0 3px var(--ink); }
+
+/* the whole-map button sits on the map, under every menu, sheet and banner (user, 2026-12-09) */
+.cam-ov { z-index: 2 !important; }
+
+/* DEC-043: the Race button beside Market and its banner (City Tracker Studio, option 2), in the board's shapes:
+   a yellow disc for the cities left, company bars toward a red finish, a triangle for Stage 2, each company's mark */
+.race16 { left: 208px; }
+.race16 .f11-art { width: 96px; }
+.ph-resources .race16 { display: flex; left: 12px; }
+.race16[aria-expanded="true"] { background: var(--yellow) !important; }
+.race16p { position: absolute; z-index: 30; left: 12px; top: 182px; width: 500px; padding: 0 0 16px; background: var(--white); box-shadow: 0 0 0 3px var(--ink), 8px 8px 0 var(--ink); display: grid; gap: 4px; }
+.rc16-h { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 16px; padding: 14px 20px; margin-bottom: 10px; background: var(--ink); color: var(--white); }
+.rc16-d { width: 68px; height: 68px; border-radius: 50%; background: var(--yellow); color: var(--ink); display: grid; place-items: center; }
+.rc16-d b { font-family: var(--f-d); font-weight: 700; font-size: 34px; line-height: 1; }
+.rc16-h div { display: grid; gap: 3px; } .rc16-h div > b { font-family: var(--f-d); font-weight: 700; font-size: 26px; letter-spacing: .01em; } .rc16-h div > span { font-size: 13px; color: #CFC9BC; }
+.rc16-r { display: grid; grid-template-columns: 30px 82px 1fr 30px 76px; align-items: center; gap: 10px; min-height: 40px; padding: 0 20px; }
+.rc16-m svg { display: block; width: 30px; height: 30px; }
+.rc16-n { font-weight: 700; font-size: 15px; white-space: nowrap; } .rc16-n i { font-style: normal; font-size: 10px; letter-spacing: .06em; text-transform: uppercase; background: var(--ink); color: var(--white); padding: 1px 4px; margin-left: 5px; vertical-align: 2px; }
+.rc16-b { position: relative; height: 22px; background: var(--paper2, #ECE8DE); box-shadow: inset 0 0 0 2px var(--ink); }
+.rc16-b::after { content: ''; position: absolute; right: 0; top: 0; bottom: 0; width: 8px; background: var(--red); }
+.rc16-b i { position: absolute; left: 2px; top: 2px; bottom: 2px; background: var(--c); max-width: calc(100% - 4px); }
+.rc16-b s { position: absolute; top: -9px; width: 0; height: 0; margin-left: -6px; border: 6px solid transparent; border-top: 7px solid var(--ink); border-bottom: 0; }
+.rc16-r > b { font-family: var(--f-d); font-weight: 700; font-size: 24px; text-align: right; }
+.rc16-r small { font-size: 12px; color: var(--grey); text-align: right; white-space: nowrap; } .rc16-r small b { font-size: 14px; color: var(--ink); }
+.rc16-r.lead small b { display: inline-grid; place-items: center; min-width: 22px; height: 22px; padding: 0 4px; border-radius: 11px; background: var(--yellow); }
+.rc16-s { position: relative; margin: 4px 126px 0 162px; height: 18px; font-size: 10px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--grey); }
+.rc16-s span { position: absolute; top: 4px; transform: translateX(-50%); white-space: nowrap; }
+.rc16-f { display: flex; align-items: center; gap: 8px; margin: 10px 20px 0; padding-top: 12px; border-top: 3px solid var(--ink); font-size: 14px; }
+.rc16-sun { flex: none; width: 14px; height: 14px; border-radius: 50%; background: var(--yellow); box-shadow: 0 0 0 2px var(--ink); }
+
+/* DEC-051: the Rules button beside Race and its banner, as bold as Race (DEC-043): ink frame, hard offset shadow, primaries,
+   Futura. A red square counts the active map's special rules; each rule is marked with the next Bauhaus shape. */
+/* Rules sits in one row with Market and Race; the board can be only 560 wide (auction), so on maps with Rules all three go compact: no subtitle, art cropped to its key square */
+.world:has(.rules17) .fuel11 { gap: 8px; padding-right: 12px !important; justify-content: flex-start; }
+.world:has(.rules17) .fuel11 .f11-t small { display: none; }
+.world:has(.rules17) .fuel11 .f11-art { width: 44px; overflow: hidden; flex: none; }
+.world:has(.rules17) .fuel11:not(.race16):not(.rules17) { width: 150px; }
+.world:has(.rules17) .race16 { left: 172px; width: 130px; }
+.rules17 { left: 312px; top: 12px; width: 130px; }
+.ph-resources .world:has(.rules17) .race16 { left: 12px; }
+.ph-resources .rules17 { display: flex; left: 152px; } /* Market is hidden here */
+.rules17[aria-expanded="true"] { background: var(--yellow) !important; }
+.rules17p { position: absolute; z-index: 30; left: 12px; top: 182px; width: 540px; max-height: calc(100% - 200px); overflow: auto; padding: 0 0 8px; background: var(--white); box-shadow: 0 0 0 3px var(--ink), 8px 8px 0 var(--ink); }
+.rl17-h { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 16px; padding: 14px 20px; background: var(--ink); color: var(--white); position: sticky; top: 0; z-index: 1; }
+.rl17-d { width: 68px; height: 68px; background: var(--red); color: var(--white); display: grid; place-items: center; }
+.rl17-d b { font-family: var(--f-d); font-weight: 700; font-size: 34px; line-height: 1; }
+.rl17-h div { display: grid; gap: 3px; } .rl17-h div > b { font-family: var(--f-d); font-weight: 700; font-size: 26px; letter-spacing: .01em; } .rl17-h div > span { font-size: 13px; color: #CFC9BC; }
+.rl17-l { list-style: none; margin: 0; padding: 0; }
+.rl17-l li { display: grid; grid-template-columns: 26px 1fr; gap: 16px; align-items: start; padding: 14px 20px; }
+.rl17-l li + li { border-top: 3px solid var(--ink); }
+.rl17-l li div { display: grid; gap: 4px; } .rl17-l li b { font-family: var(--f-d); font-weight: 700; font-size: 17px; line-height: 1.2; } .rl17-l li span { font-size: 14px; line-height: 1.4; color: var(--ink2, #3A3936); }
+.rl17-s { display: block; width: 26px; height: 26px; margin-top: 1px; }
+.rl17-circle { border-radius: 50%; background: var(--yellow); box-shadow: inset 0 0 0 2.5px var(--ink); }
+.rl17-square { background: var(--red); box-shadow: inset 0 0 0 2.5px var(--ink); }
+.rl17-tri { background: var(--blue); clip-path: polygon(50% 4%, 100% 96%, 0 96%); }
+
+/* DEC-054: Australia, the uranium sale is your call each round: Sell (yellow) or Hold (ink), nothing preselected */
+.um17-b { min-width: 92px; height: 48px; border: 0; background: var(--white); color: var(--ink); font-family: var(--f-d); font-weight: 700; font-size: 17px; box-shadow: 0 0 0 2px var(--ink); cursor: pointer; }
+.um17-b:active { transform: translate(1px, 1px); }
+.um17-b.sell.on { background: var(--yellow); box-shadow: 0 0 0 3px var(--ink), 3px 3px 0 var(--ink); }
+.um17-b.hold.on { background: var(--ink); color: var(--white); box-shadow: 0 0 0 3px var(--ink), 3px 3px 0 var(--ink); }
+
+/* the whole-map button joins the Market/Race row: same height and top, the same ink frame and hard offset shadow;
+   black corners of the view around a yellow square of the map, inverted while the view is from above (user, 2026-12-09) */
+.screen .cam-ov { top: 12px !important; right: 16px !important; width: 60px !important; height: 60px !important; border-radius: 0 !important;
+  background: var(--white) !important; color: var(--ink) !important; box-shadow: 0 0 0 2px var(--ink), 4px 4px 0 var(--ink) !important; }
+.screen .cam-ov svg { width: 32px; height: 32px; stroke-width: 2.6; stroke-linecap: square; }
+.screen .cam-ov svg rect { fill: var(--yellow); }
+.screen .cam-ov[aria-pressed="true"] { background: var(--ink) !important; color: var(--white) !important; }
+.screen .cam-ov:active { transform: translate(2px, 2px); box-shadow: 0 0 0 2px var(--ink), 2px 2px 0 var(--ink) !important; }
+
+/* a resumed round: phases already played recede */
+.m-round .mr10-ph li.fin { opacity: .45; }
+/* round 17: a hybrid plant takes any mix of coal and oil, one − / + per fuel */
+.ws13-p .ps13.ps17 { display: grid; grid-template-columns: 1fr 1fr; gap: 0; }
+.ps17-r { display: grid; grid-template-columns: 40px 24px 1fr 40px; align-items: center; height: 100%; }
+.ps17-r + .ps17-r { border-left: 2px solid var(--ink); }
+.ps17-r i { display: grid; place-items: center; } .ps17-r b { text-align: center; font-size: 20px; }
+
+/* Korea (DEC-056): the North market beside the South one. Two columns in the banner, two labelled blocks on the
+   resource screen, and a two-way switch in your shop: one market per purchase. */
+.mkt9.kr17 { grid-template-columns: 1fr 1fr; grid-template-rows: auto minmax(0, 1fr); column-gap: 28px; }
+.mkt9.kr17 .mk9-h { grid-column: 1 / -1; }
+.mk17-m { display: grid; grid-template-rows: auto repeat(4, minmax(0, 1fr)); gap: 12px; min-height: 0; }
+.mk17-s { margin: 0; font-family: var(--f-d); font-size: 18px; font-weight: 700; border-bottom: 2px solid var(--ink); padding-bottom: 4px; }
+.mk17-s small { font-family: var(--f-b, inherit); font-size: 13px; font-weight: 500; color: var(--grey); margin-left: 8px; }
+.lad10 .mk17-s { font-size: 15px; margin-top: 4px; }
+.sd17 { display: grid; grid-template-columns: 1fr 1fr; box-shadow: inset 0 0 0 2px var(--ink); }
+.sd17 button { display: grid; align-content: center; min-width: 92px; min-height: 48px; padding: 2px 12px; font-family: var(--f-d); font-size: 16px; font-weight: 700; background: transparent; color: var(--ink); line-height: 1.1; }
+.sd17 button small { font-family: var(--f-b, inherit); font-size: 11px; font-weight: 500; color: var(--grey); }
+.sd17 button[aria-pressed="true"] { background: var(--ink); color: var(--paper); } .sd17 button[aria-pressed="true"] small { color: var(--paper3); }
+.sd17-big { grid-template-columns: 1fr 1fr; gap: 0; margin: 4px 0 12px; }
+.sd17-big p { grid-column: 1 / -1; margin: 0; padding: 8px 12px; font-family: var(--f-d); font-size: 17px; font-weight: 700; background: var(--yellow); }
+.sd17-big button { min-height: 64px; font-size: 20px; } .sd17-big button + button { box-shadow: inset 2px 0 0 var(--ink); }
+/* round 18 (q01, DEC-059): market units wait above their slots until the desk has opened, then fall in (screen.js fall18) */
+.pre18 .lr .lc i.av, .pre18 .lr .lc i.buy, .pre18 .ws13-tray i.av, .pre18 .ws13-tray i.buy, .pre18 .lr-h, .pre18 .rs6-c { opacity: 0; }
+/* round 18 (q02, DEC-060): your desk rises; a rule in your colour runs along its top while it is your turn */
+.me18 > .r14-main { position: relative; }
+.me18 > .r14-main::before { content: ''; position: absolute; z-index: 2; left: 0; right: 0; top: 0; height: 4px; background: var(--me); transform-origin: 0 50%; }
+.rise18 > .r14-main::before { animation: rise18 .42s cubic-bezier(.16,1,.3,1) .1s both; }
+@keyframes rise18 { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@media (prefers-reduced-motion: reduce) { .rise18 > .r14-main::before { animation: none; } }
+/* round 18 (q40): records per map */
+.st18-rec { width: 100%; border-collapse: collapse; font: 600 15px/1.3 var(--f-t); }
+.st18-rec th, .st18-rec td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--paper3); }
+.st18-rec thead th { font: 700 11px/1 var(--f-t); letter-spacing: .12em; text-transform: uppercase; color: var(--grey); border-bottom: 2px solid var(--ink); }
+.st18-rec tbody th { font: 700 17px/1.2 var(--f-d); }
+/* round 18 (q16): Race warns in the leader's colour when the end is two cities away */
+.race16.warn18 { box-shadow: inset 0 0 0 3px var(--wc), 4px 4px 0 var(--wc); }
+.race16.warn18 .f11-t small { color: var(--ink); font-weight: 700; }
+.race16.warn18 .f11-art { outline: 3px solid var(--wc); outline-offset: -3px; }
+/* round 18 (q10, DEC-066): −1 / +1 / +5 keys beside the bid; full panel height so each is a 52 × 56 touch target */
+.screen .bid9 .b14-w .pm18 { display: flex; align-self: stretch; }
+.screen .bid9 .b14-w .pm18 .b-st { width: 52px; height: 56px; font-size: 19px; font-weight: 700; font-variant-numeric: tabular-nums; display: grid; place-items: center; }
+.screen .bid9 .b14-w .pm18 .b-st.p5 { background: var(--yellow) !important; color: var(--ink) !important; box-shadow: none; }
+.screen .bid9 .b14-w .pm18 .b-st:active { transform: translateY(1px); }
+/* round 18 (q13, DEC-069): income of every company as columns in the round summary */
+.ic18 { grid-column: 1 / -1; width: 100%; box-sizing: border-box; display: flex; align-items: flex-end; gap: 10px; height: 150px; padding: 6px 2px 10px; margin-bottom: 8px; box-shadow: inset 0 -1px 0 var(--ink, #161616); }
+.ic18-c { flex: 1; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 4px; }
+.ic18-c b { font-size: 14px; }
+.ic18-c i { display: block; width: 100%; height: calc((100% - 46px) * var(--k)); min-height: 2px; background: var(--c); transform-origin: 50% 100%; }
+.ic18-c.me i { box-shadow: 0 0 0 2px var(--paper, #EEEDE8), 0 0 0 4px var(--ink, #161616); }
+.ic18-c.me b { font-weight: 800; }
+/* round 18 (q14, DEC-070, P-M30): the finale's iris; dark table, a hard-edged circle of light opening from the winner's first city */
+
+/* round 18 (q20, DEC-074): the nine promo cards as single keys under the switch; the mark says plant (square), auction (circle), event (triangle) */
+.bh3 .su10-c .su18-pc { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; margin-top: 8px; }
+.bh3 .su10-c .su18-pc[hidden] { display: none; }
+.bh3 .su10-c .su18-pc button { display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 10px; font: 600 14px/1.15 var(--f-b, inherit); text-align: left; background: var(--paper, #EEEDE8); color: var(--ink, #161616); box-shadow: inset 0 0 0 2px var(--stone, #D5D1C6); }
+.bh3 .su10-c .su18-pc button[aria-pressed="true"] { box-shadow: inset 0 0 0 3px var(--ink, #161616); }
+.bh3 .su10-c .su18-pc button[aria-pressed="false"] { color: rgba(22, 22, 22, .5); }
+.su18-pc i { flex: none; width: 12px; height: 12px; background: var(--ink, #161616); }
+.su18-pc [aria-pressed="false"] i { background: var(--stone, #D5D1C6); }
+.su18-pc i.su18-auc, .su18-pc i.su18-perm { border-radius: 50%; } .su18-pc i.su18-ev { clip-path: polygon(50% 0, 100% 100%, 0 100%); }
+.su18-pc [aria-pressed="true"] i.su18-plant { background: var(--red, #D7372B); } .su18-pc [aria-pressed="true"] i.su18-auc { background: var(--blue, #1F4FA0); } .su18-pc [aria-pressed="true"] i.su18-ev { background: var(--yellow, #F1BE00); } .su18-pc [aria-pressed="true"] i.su18-perm { background: var(--ink, #161616); }
+/* round 18 (q22, DEC-076): Korea, both markets side by side before you pick; the cheaper next unit of each fuel carries a yellow tab */
+.sd18 { display: grid; grid-template-columns: 1fr 1fr; gap: 0 10px; margin: 4px 0 8px; }
+.sd18 > p { grid-column: 1 / -1; margin: 0 0 8px; padding: 8px 12px; font-family: var(--f-d); font-size: 16px; font-weight: 700; background: var(--yellow); }
+.sd18-m { min-width: 0; display: grid; align-content: start; gap: 6px; }
+.sd18-h { margin: 0; } .screen .sd18 .sd18-h { display: grid; text-align: left; min-height: 48px; padding: 4px 12px; font-family: var(--f-d); font-size: 17px; font-weight: 700; background: var(--ink); color: var(--paper); }
+.screen .sd18 .sd18-h small { font-family: var(--f-b, inherit); font-size: 11px; font-weight: 500; color: var(--paper3, #D5D1C6); }
+.sd18 .lr[data-r] { cursor: pointer; position: relative; }
+.sd18 .lr[data-r]:active { transform: translateY(1px); }
+.sd18 .lr.ch18::after { content: 'cheaper'; position: absolute; top: 0; right: 0; padding: 2px 6px; font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; background: var(--yellow); color: var(--ink); }
+/* round 18 (q23, DEC-077): undo sits under the phase-done line, quiet until needed */
+.endph .un18 { justify-self: start; display: inline-flex; align-items: center; gap: 6px; min-height: 44px; margin-top: 2px; padding: 0 2px; font: 600 14px/1 var(--f-b, inherit); color: var(--ink, #161616); background: none; text-decoration: underline; text-underline-offset: 3px; }
+/* round 18 (q31, DEC-080): a city you were heading for, taken by a rival: a stamp on the map, struck through in your list */
+.sn18-st { position: absolute; z-index: 6; pointer-events: none; display: grid; gap: 2px; padding: 8px 12px; background: var(--c); color: var(--k, #FFFFFF); box-shadow: 0 0 0 3px var(--red, #D7372B), 4px 4px 0 rgba(22,22,22,.5); white-space: nowrap; }
+.sn18-st b { font-family: var(--f-d); font-size: 20px; text-transform: uppercase; letter-spacing: .04em; } .sn18-st span { font-size: 13px; font-weight: 600; }
+.opts .sn18 { display: flex; align-items: center; gap: 8px; padding: 8px 12px; color: rgba(22,22,22,.55); }
+.opts .sn18::before { content: ''; flex: none; width: 12px; height: 12px; background: var(--c); } .opts .sn18 span { margin-left: auto; }
+.opts .sn18 s { text-decoration-thickness: 2px; } .opts .sn18 span { font-size: 13px; }
+/* round 18 (q28–q29, DEC-080): after the game, how each rival played */
+
+
+
+
+/* round 18 (q41, DEC-086): hot-seat; the plate that asks to pass the iPad, and the setup row choosing how many people play */
+.hs18 { position: absolute; inset: 0; z-index: 40; display: grid; place-items: center; background: var(--c); color: var(--k, #FFFFFF); }
+.hs18-in { display: grid; justify-items: center; gap: 12px; text-align: center; }
+.hs18-in .lbl { color: inherit; opacity: .8; } .hs18-in h2 { margin: 0; font-family: var(--f-d); font-size: 72px; line-height: 1; text-transform: uppercase; }
+.hs18-in p { margin: 0 0 12px; font-size: 18px; }
+.hs18-in .hs18-go { min-height: 64px; padding: 0 28px; font-size: 20px; background: var(--paper, #EEEDE8) !important; color: var(--ink, #161616) !important; box-shadow: 6px 6px 0 rgba(22,22,22,.4); }
+.bh3 .su10-c .su18-hs { display: flex; align-items: center; gap: 6px; margin-top: 14px; padding: 8px 10px 8px 18px; box-shadow: inset 0 0 0 2px var(--stone, #D5D1C6); }
+.su18-hs > span { display: grid; margin-right: auto; } .su18-hs > span b { font-family: var(--f-d); font-size: 18px; } .su18-hs > span small { font-size: 13px; color: var(--grey, #6b6b6b); }
+.bh3 .su10-c .su18-hs button { width: 48px; height: 48px; font: 700 18px/1 var(--f-n, inherit); background: var(--paper, #EEEDE8); color: var(--ink, #161616); box-shadow: inset 0 0 0 2px var(--ink, #161616); }
+.bh3 .su10-c .su18-hs button[aria-checked="true"] { background: var(--ink, #161616); color: var(--paper, #EEEDE8); }
+.hs18-mk { display: grid; place-items: center; padding: 14px; background: var(--paper, #EEEDE8); box-shadow: 6px 6px 0 rgba(22,22,22,.4); margin-bottom: 8px; }
+/* round 18 (q43, DEC-086): the scenario's verdict on the game-over column */
+  
+/* round 18 (q21, DEC-075): the sale keys carry their result on a second line */
+.um17-b { display: grid; align-content: center; justify-items: center; gap: 1px; height: 56px; line-height: 1; }
+.um17-b small { font-family: var(--f-n, inherit); font-size: 12px; font-weight: 600; opacity: .8; }
+.um17-b[disabled] { opacity: .45; cursor: default; }
+/* round 18 (q35, DEC-084): guided first game; a yellow tag with one sentence, its arrow standing on the next thing to tap */
+.gd18 { position: absolute; z-index: 30; width: 360px; display: grid; grid-template-columns: 1fr 40px; align-items: start; background: var(--yellow); color: var(--ink); box-shadow: inset 0 0 0 2.5px var(--ink), 4px 4px 0 var(--ink); pointer-events: none; }
+.gd18 p { margin: 0; padding: 10px 0 10px 14px; font: 600 15px/1.3 var(--f-t, inherit); }
+.gd18 .gd18-x { pointer-events: auto; width: 40px; height: 40px; font: 700 22px/1 var(--f-d); color: var(--ink); background: none; }
+.gd18 i { position: absolute; left: calc(var(--ax) - 12px); top: 100%; width: 0; height: 0; border: 12px solid transparent; border-top: 16px solid var(--ink); border-bottom: 0; }
+.gd18.up i { top: auto; bottom: 100%; border-top: 0; border-bottom: 16px solid var(--ink); }
+.h9-tut .h18-gd { justify-self: start; margin-top: 8px; min-height: 44px; padding: 0 16px; }
+/* round 18 (q18, q25, DEC-073, DEC-079): five or six seats. Rival cards keep cash and cities (power stays in their pop card),
+   the active card's name gets a smaller cut, so no figure is clipped */
+.bh9 .order[data-n="5"] li .pl-cap, .bh9 .order[data-n="6"] li .pl-cap { display: none; }
+.bh9 .order[data-n="5"] li.act .pl-n, .bh9 .order[data-n="6"] li.act .pl-n { font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: clip; }
+.bh9 .order[data-n="5"] .pl-k, .bh9 .order[data-n="6"] .pl-k { font-size: 15px; }
+.bh9 .order[data-n="5"] li.act.me .pl-n, .bh9 .order[data-n="6"] li.act.me .pl-n { display: none; } /* the YOU tag and the frame already say it is your turn */
+:lang(de) .sd18 .lr.ch18::after { content: 'günstiger'; } /* DEC-087: CSS text is not reached by the i18n observer */
+/* round 19: promo cards chosen as a stack of real cards over the setup; promo chips in the game open their card */
+.bh3 .su10-c .su19-pc { width: 100%; display: flex; align-items: center; gap: 12px; min-height: 48px; margin-top: 8px; padding: 0 18px; font: 600 16px/1 var(--f-t, inherit); color: var(--ink); background: var(--paper); box-shadow: inset 0 0 0 2px var(--ink); }
+.bh3 .su10-c .su19-pc[hidden] { display: none; } .su19-pc span { margin-right: auto; } .su19-pc b { font-size: 16px; } .su19-pc i { font-style: normal; font-size: 22px; }
+.pc19 { position: absolute; inset: 0; z-index: 50; display: grid; place-items: center; background: rgba(22,22,22,.55); }
+.pc19-in { width: 1040px; max-height: 780px; display: grid; grid-template-rows: auto minmax(0, 1fr) auto; background: var(--paper); box-shadow: 0 0 0 3px var(--ink), 10px 10px 0 var(--ink); }
+.pc19-in header, .pc19-in footer { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 18px 24px; }
+.pc19-in header { border-bottom: 3px solid var(--ink); } .pc19-in footer { border-top: 3px solid var(--ink); font-weight: 600; }
+.pc19-in h2 { margin: 0; font: 700 30px/1 var(--f-d); } .pc19-in header p { margin: 4px 0 0; font-size: 15px; color: var(--ink2); }
+.pc19-ab { display: flex; gap: 8px; } .pc19 .pc19-ab button { min-height: 44px; padding: 0 18px; font: 700 15px/1 var(--f-d); color: var(--ink); background: var(--paper); box-shadow: inset 0 0 0 2px var(--ink); }
+.pc19 .pc19-ok { min-height: 52px; padding: 0 36px; }
+.pc19-g { overflow-y: auto; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; padding: 16px 24px; }
+.pc19 .pc19-c { display: grid; grid-template-rows: 1fr auto; text-align: left; padding: 0; background: none; color: var(--ink); transition: transform .14s; }
+.pc19 .pc19-c .px16.md { width: auto; min-height: 0; height: 100%; grid-template-rows: auto auto 1fr; gap: 4px; padding: 0 0 12px; box-shadow: inset 0 0 0 1.5px var(--paper3); } .pc19-c .px-top { height: 72px; } .pc19-c .px-top svg { width: 24px; height: 24px; } .pc19-c .px-fig { font-size: 38px; } .pc19-c .px-fig.sm { font-size: 30px; } .pc19 .pc19-c .px-n { font-size: 20px; } .pc19 .pc19-c .px-t { font-size: 14px; line-height: 1.3; }
+.pc19-t { padding: 8px 14px; font: 700 13px/1 var(--f-d); text-transform: uppercase; letter-spacing: .04em; background: var(--ink); color: var(--paper); }
+.pc19-c[aria-pressed="false"] .px16 { box-shadow: none; opacity: .55; filter: grayscale(1); }
+.pc19-c[aria-pressed="false"] .pc19-t { background: var(--stone); color: var(--ink); }
+.pc19-c:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
+.screen .pxc16 > li { padding: 0; border: 0; background: none; } .pxc16 li button { display: inline-flex; align-items: center; gap: 6px; min-height: 32px; padding: 3px 10px 3px 4px; background: var(--paper); color: var(--ink); border: 2px solid var(--ink); font: 600 12px/1.2 var(--f-t, inherit); cursor: pointer; }
+.pi19 { position: absolute; z-index: 60; } .pi19 .px16.md { box-shadow: 6px 6px 0 var(--ink); }
+.pi19 .pi19-x { position: absolute; top: 6px; right: 6px; width: 40px; height: 40px; font: 700 22px/1 var(--f-d); color: var(--ink); background: none; }
+.rl19-pc { display: grid; gap: 4px; margin-top: 14px; padding-top: 12px; border-top: 2px solid var(--ink); } .rl19-pc > span { font-size: 13px; color: var(--grey, #6b6b6b); }
+.pc19-in header { padding-block: 12px; } .pc19-in footer { padding-block: 12px; }
+.pi19 .px16 .px-pl { right: 52px; } /* clear of the close button */
+.sd19r .lr[data-r] { cursor: default; } .sd19r .lr[data-r]:active { transform: none; }
+/* round 19 (DEC-096): Korea's two markets fit the fuel banner side by side: columns may shrink, the key rows tighten */
+.mkt9.kr17 { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 20px; padding: 18px 18px 16px; }
+.mkt9.kr17 .mk9-h { flex-wrap: wrap; gap: 4px 12px; } .mk17-m { min-width: 0; }
+.kr17 .mk9-k { grid-template-columns: 22px minmax(0, 1fr) auto auto auto; gap: 6px; } .kr17 .mk9-k > svg { width: 22px; height: 22px; }
+.kr17 .mk9-k > b { font-size: 17px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.kr17 .mk9-nx { font-size: 12px; white-space: nowrap; } .kr17 .mk9-nx b { font-size: 18px; } .kr17 .mk9-l { font-size: 12px; min-width: 0; white-space: nowrap; } .kr17 .mk9-up { font-size: 12px; padding: 2px 6px; }
+.kr17 .mk9-lad { gap: 3px; } .kr17 .mk9-c > div { padding: 2px; } .kr17 .mk9-c small { font-size: 12px; } .kr17 .mk9-c svg { max-width: 100%; }
+.kr17 .mk9-l { display: none; } .kr17 .mk9-k { grid-template-columns: 22px minmax(0, 1fr) auto auto; } /* the filled cells already count what is left */
+/* round 19 (DEC-097): the plant deck, face down at the end of the future row; the card in flight is the same back */
+.mk-fut:has(.mk-dk) { grid-template-columns: 116px minmax(0, 1fr) 58px; }
+.bh5 .mk-fut:has(.mk-dk) { grid-template-columns: 104px minmax(0, 1fr) 58px; }
+.mk-dk { display: grid; justify-items: center; gap: 2px; }
+.mk-dk-s { position: relative; width: 40px; height: 52px; } .mk-dk-s i { position: absolute; inset: 0; }
+.mk-dk-s i, .mk-bk { background: var(--ink); box-shadow: inset 0 0 0 3px var(--ink), inset 0 0 0 5px var(--paper); }
+.mk-dk-s i::after, .mk-bk::after { content: ''; position: absolute; left: 50%; top: 50%; width: 36%; aspect-ratio: 1; transform: translate(-50%, -50%); border-radius: 50%; background: var(--red); }
+.mk-dk-s i:nth-child(1) { transform: translate(4px, 4px); } .mk-dk-s i:nth-child(2) { transform: translate(2px, 2px); }
+.mk-dk b { font-family: var(--f-d); font-size: 16px; line-height: 1; } .mk-dk small { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; color: var(--ink2); }
+.mk-bk { position: absolute; z-index: 40; pointer-events: none; }
+
+/* DEC-098: equal seats; the YOU / Your turn tag sits beside the order number instead of over it */
+.bh9 .order li.me .pl-you { top: 3px; left: 24px; padding: 0 5px; line-height: 16px; }
+/* GM-21: with five or six seats the cash starts right beside the mark, so the tag stands at the mark's foot, clear of the € sign */
+.bh9 .order[data-n="5"] li.me .pl-you, .bh9 .order[data-n="6"] li.me .pl-you { top: auto; bottom: 8px; left: 3px; letter-spacing: .06em; }
+
+/* ---------- round 20: iPad feedback, 13 Dec (DEC-110 to DEC-113) ---------- */
+/* DEC-112: the auction desk always shows all of itself. The cards on sale take the room that is left; the future row and your own
+   plants keep their full height. The chosen card is marked by frame and lift, not by size, so it never covers the title */
+.screen.ph-auction .dec { gap: 10px; padding-top: 2px; }
+.screen.ph-auction .dec > .mk-fut { flex: none; overflow: visible; }
+.screen.ph-auction .dec > .mk-now { flex: 1 1 156px; min-height: 104px; max-height: 270px; /* GM-45: spare height goes into the plant cards */ align-items: stretch; padding-top: 8px; box-sizing: border-box; }
+.screen.ph-auction .dec > .mk-now .mk { height: 100%; min-height: 0; }
+.screen.ph-auction .dec > .mk-now .mk .po.md, .screen.ph-auction .dec > .mk-now .mk.sel .po.md { height: 100% !important; grid-template-rows: minmax(0, 1fr) 36px; }
+.screen.ph-auction .mk .po-n, .screen.ph-auction .mk.sel .po-n { font-size: 42px; top: 4px; }
+.screen.ph-auction .mk.sel { transform: none; box-shadow: 0 0 0 4px var(--red), 0 8px 0 var(--ink); } .screen.ph-auction .mk.sel::after { content: none; }
+.screen.ph-auction .mk .po-t { max-width: 66px; line-height: 1.1; } /* GM-126: number and type share one flex column, so a short tile clips instead of printing one over the other */ .screen.ph-auction .mk .po-top { display: flex; flex-direction: column; justify-content: space-between; padding: 4px 8px 6px 10px; min-height: 62px; box-sizing: border-box; } .screen.ph-auction .mk .po-top .po-n, .screen.ph-auction .mk .po-top .po-t { position: relative; left: auto; top: auto; bottom: auto; z-index: 1; } .screen.ph-auction .mk .po-top .po-n { line-height: 1; flex: none; } .screen.ph-auction .mk .po-top .po-t { flex: none; } .screen.ph-auction .mk .po-foot { gap: 0; } .screen.ph-auction .mk .po-in, .screen.ph-auction .mk .po-out { gap: 3px; } .screen.ph-auction .mk .po-in i { font-size: 11px; }
+/* discount is a price tag in the card's free top-right corner: never over the fuel name or the artwork, also in a 6-card row */
+.screen.ph-auction .mk .disc7 { top: 0; right: 0; left: auto; bottom: auto; flex-direction: column; align-items: flex-end; gap: 1px; padding: 4px 6px 5px; line-height: 1; box-shadow: 0 0 0 2px var(--ink); } .screen.ph-auction .mk .disc7 > b { font-size: 9px; letter-spacing: .04em; } .screen.ph-auction .mk .disc7 > span { font-size: 0; } .screen.ph-auction .mk .disc7 > span b { font-size: 22px; }
+.screen.ph-auction .mk-dk-s { width: 32px; height: 40px; }
+.screen.ph-auction .mine-r .po.sm { height: 106px; } .screen.ph-auction .mine-r .po-n { font-size: 30px; top: 3px; }
+/* GM-98: the left column of the auction stays put. The banner and your plant row have fixed heights (an empty slot is as tall as a plant),
+   so buying a plant or a new bidder never moves the cards on sale */
+.screen.ph-auction .dec > .d-h { flex: none; min-height: 48px; box-sizing: border-box; }
+.screen.ph-auction .mine-r { height: 106px; } .screen.ph-auction .mine-r .po.empty { height: 106px; }
+.any20 { display: inline-grid; grid-template-columns: repeat(2, 12px); gap: 1px; } .screen .any20 .fuel { width: 12px !important; height: 12px !important; }
+/* the Market sign is square */
+.fuel11:not(.race16):not(.rules17) .f11-art { width: 44px; }
+/* DEC-111: the stage under the round number in two lines, well inside the black disc */
+.m-round .mr11-st { align-items: flex-start; } .m-round .mr11-st .mr10-sb { margin-top: 8px; } .m-round .mr11-st b, .m-round .mr11-st small { display: block; } .m-round .mr11-st small { margin-top: 4px; font: 500 16px/1.3 var(--f-t); letter-spacing: 0; opacity: .8; }
+/* DEC-113: one money plate */
+.bh6 .mat-cash.inc16 { position: relative; min-width: 150px; } .mat-cash .inc20 { position: absolute; left: 0; right: 0; bottom: 0; height: 6px; background: var(--red); transform: scaleX(0); transform-origin: left; }
+.desk .mat-sub, .desk .commit { transition: opacity .24s; } .desk.pay20 .mat-sub, .desk.pay20 .commit { opacity: .25; }
+/* the stopped-table plate (game.js fail) */
+.fl20 { position: absolute; inset: 0; z-index: 90; display: grid; place-items: center; background: var(--paper); } .fl20 > div { width: 520px; display: grid; gap: 14px; } .fl20 h2 { margin: 0; font: 700 44px/1.05 var(--f-d); } .fl20 p { margin: 0 0 10px; font-size: 18px; line-height: 1.4; } .fl20 .btn { min-height: 64px; font-size: 20px; }
+/* DEC-112: the shop's plant cards: the state sits beside the name; four fuels (flux generator, warehouse) get two full rows of keys */
+.ws13-p { position: relative; } .ws13-p .ws13-st { position: absolute; right: 8px; top: 31px; }
+.ws13-p .ps17:has(.ps17-r:nth-child(3)) { height: 72px; grid-template-rows: 1fr 1fr; } .ps17:has(.ps17-r:nth-child(3)) .ps17-r { height: auto; grid-template-columns: 36px 20px minmax(0, 1fr) 36px; } .ps17-r:nth-child(odd) { border-left: 0; } .ps17-r:nth-child(n + 3) { border-top: 2px solid var(--ink); }
+.ws13-p[data-n="w"] .ws13-pa { border-right: 2px solid var(--ink); display: grid; place-items: center; }
+.ws13-pc:has(.ws13-p:nth-child(4)) { gap: 8px; } .ws13-pc:has(.ws13-p:nth-child(4)) .ws13-pb { padding: 5px 10px; gap: 3px; } .ph-resources .ws13-pc:has(.ws13-p:nth-child(4)) .ws13-sl i { width: 22px; height: 22px; } .ws13-pc:has(.ws13-p:nth-child(4)) .ws13-st { top: 26px; } .ws13-pc:has(.ws13-p:nth-child(4)) .ws13-p[data-n="w"] .ws13-io { display: none; }
+.ws13-pc:has(.ws13-p:nth-child(4)) .ps13 { height: 30px; } .ws13-pc:has(.ws13-p:nth-child(4)) .ps17:has(.ps17-r:nth-child(3)) { height: 60px; }
+.rf10-t { line-height: 1.1; align-content: center; }
+.screen.ph-auction .mk.sel { box-shadow: 0 8px 0 var(--ink); } .screen.ph-auction .mk.sel::after { content: ''; inset: 0; box-shadow: inset 0 0 0 5px var(--red); }
+.rf10 { padding-top: 7px; padding-bottom: 2px; } .rf10-t { min-width: 0; } .rf10-t span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.desk.pay20 .pw15-i b { color: transparent; } .desk.pay20 .mat-cash { min-width: 150px; } .desk.pay20 .mat-cash .lbl .eur, .desk.pay20 .mat-cash .lbl { font-size: 15px; }
+.bh7 .mine-r .po-foot:has(.po-in i) .po-in { gap: 2px; } .bh7 .mine-r .po-foot:has(.po-in i) .po-in i { font-size: 10px; } .bh7:not(.ph-resources) .mine-r .po-foot:has(.po-in i) svg.fuel { width: 16px; height: 16px; } .bh7 .mine-r .po-foot:has(.po-in i) { gap: 2px; padding-left: 5px; padding-right: 5px; }
+:lang(de) .world:has(.rules17) .fuel11 { gap: 7px; padding-right: 6px !important; } :lang(de) .world:has(.rules17) .fuel11 .f11-t b { font-size: 16px; letter-spacing: 0; }
+.screen.ph-auction .mk .po-foot:has(.po-in i) { padding-left: 4px; padding-right: 4px; } .screen.ph-auction .mk .po-foot:has(.po-in i) .fuel { max-width: 15px; max-height: 15px; } .screen.ph-auction .mk .po-foot:has(.po-in i) .po-in { gap: 2px; } .screen.ph-auction .mk .po-foot:has(.po-in i) .po-in i { font-size: 9px; }
+/* round 21: checked against the iPad photos of 12 Dec (DEC-114) */
+.rl19-pc { margin-top: 0; padding: 14px 20px 12px; } .rl17-l:empty + .rl19-pc { border-top: 0; }
+/* keep three plants: the marks stand under the cards, so number, fuel and cities stay readable */
+.dsc { align-items: start; } .dsc-b { min-width: 0; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: 150px 30px; gap: 6px; } .dsc-b .po { min-width: 0; overflow: hidden; }
+.nw14, .dsc14 { position: static; transform: none; grid-area: 2 / 1; display: grid; place-items: center; padding: 0; font-size: 15px; letter-spacing: .06em; white-space: nowrap; box-shadow: none; } .dsc-b.on14 .nw14 { display: none; }
+.dsc-b .po-foot { padding: 8px 6px; gap: 2px; grid-template-columns: auto minmax(6px, 1fr) auto; } .dsc-b .po-in, .dsc-b .po-out { gap: 3px; } .dsc-b .po-in b, .dsc-b .po-out b { font-size: 22px; } .dsc-b .po-ar { min-width: 0; }
+.dsc-b .po-foot:has(.po-in i) .fuel { width: 15px; height: 15px; } .dsc-b .po-foot:has(.po-in i) .po-in { gap: 2px; } .dsc-b .po-foot:has(.po-in i) .po-in i { font-size: 10px; }
+/* power: three or four plants and the income plate fit without a cut */
+.screen.ph-power .dec:has(.pw-r:nth-child(3)) .pw { gap: 10px; } .screen.ph-power .dec:has(.pw-r:nth-child(3)) .pw-r { min-height: 60px; } .screen.ph-power .dec:has(.pw-r:nth-child(3)) .pw-r .po.sm { height: 60px; } .screen.ph-power .dec:has(.pw-r:nth-child(3)) .pw15-sw { height: 40px; }
+.screen.ph-power .dec:has(.pw-r:nth-child(3)) .pw15-foot { margin-top: 8px; } .screen.ph-power .dec:has(.pw-r:nth-child(3)) .pw14-all { width: 50px; height: 50px; } .screen.ph-power .dec:has(.pw-r:nth-child(3)) .pay.pw16 { min-height: 144px; } .screen.ph-power .dec:has(.pw-r:nth-child(4)) .pay.pw16 { min-height: 128px; }
+.screen.ph-power .dec:has(.pw-r:nth-child(4)) .pw { gap: 8px; } .screen.ph-power .dec:has(.pw-r:nth-child(4)) .pw-r, .screen.ph-power .dec:has(.pw-r:nth-child(4)) .pw-r .po.sm { min-height: 0; height: 47px; } .screen.ph-power .dec:has(.pw-r:nth-child(4)) .pw15-sw { height: 30px; } .screen.ph-power .dec:has(.pw-r:nth-child(3)) .po-t { display: none; } /* the fuel stands beside it */
+/* shop: two keys share a narrow card without spilling; the lever fits its row */
+.ws13-p .ps13.ps17 { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } .ps17-r { grid-template-columns: minmax(28px, 40px) 22px minmax(14px, 1fr) minmax(28px, 40px); }
+.lv16-s { height: 32px; } .lv16-s i { height: 12px; } .rf10.on .lv16-s i { transform: translateY(-14px); }
+/* a rival who bought three or four kinds of fuel: the figures speak, the word gives way */
+.rs19 .rs14 .rs6-b:has(> span:nth-of-type(4)) .lbl { display: none; }
+.dsc-b .po-t { max-width: 66px; line-height: 1.1; }
+.rf10.lv16 { padding-left: 10px; } :lang(de) .ws13-io { font-size: 12px; } :lang(de) .ws13-p .ws13-st { font-size: 10px; padding-left: 5px; padding-right: 5px; }
+
+/* DEC-231: the start menu, three wells in the opening's night (home.js mountMenu) */
+.h8-menu.m20 { display: block; background: #0f1218; color: #EDE8DC; } body.page.play:has(.h8-menu.m20):not(:has(.setup)) { background: #0f1218; } /* the strips beside a 4:3 screen */
+.m20-p { position: absolute; inset: 0; width: 100%; height: 100%; display: block; pointer-events: none; }
+.m20 h1 { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%); }
+.home8 .m20-k { position: absolute; isolation: isolate; padding: 0; text-align: left; color: inherit; background: none; border-radius: 9px; }
+.m20-k::before { content: ''; position: absolute; z-index: -1; inset: -10px -24px -14px -5px; background: var(--down) calc(5px - var(--x)) calc(10px - var(--y)) / 1180px 820px no-repeat; visibility: hidden; } .m20-d::before { inset: -8px; background-position: calc(8px - var(--x)) calc(8px - var(--y)); }
+.m20-k:active::before { visibility: visible; } .m20-k:active > span { transform: translateY(8px); }
+.m20-k > span { position: absolute; inset: 0; display: grid; align-content: center; gap: 3px 8px; padding: 0 20px; }
+.m20-k b { font: 700 21px/1.1 var(--f-d); } .m20-k small { font: 600 15px/1.22 var(--f-t); color: #C9C4B6; }
+.m20-d > span { align-content: end; gap: 5px; padding: 0 22px 24px; } .m20-d b { font-size: 30px; } :lang(de) .m20-d b { font-size: 27px; } .m20-d small { font-size: 17px; }
+.m20-i > span { place-content: center; padding: 0; }
+.m20-g > span { grid-template-columns: minmax(0, 1fr) auto; } .m20-g small { grid-column: 1 / -1; } .m20-g em { font: 700 13px/1 var(--f-t); padding: 4px 7px; color: #161616; background: #EDE8DC; border-radius: 3px; }
+.m20-t { position: absolute; display: grid; align-items: center; font: 700 26px/1 var(--f-d); } :lang(de) .m20-t { font-size: 20px; }
+.home8 .m20-go { color: #161616; } .m20-go > span { grid-template-columns: auto minmax(0, 1fr); grid-template-rows: auto auto; gap: 4px 16px; padding: 0 24px; } .m20-go .mark { grid-row: 1 / 3; align-self: center; } .m20-go b { font-size: 29px; } .m20-go small { font-size: 17px; color: #4A463E; }
+.home8 .m20 .h9-quit { position: absolute; height: auto; margin: 0; text-align: left; font-size: 17px; color: #C9C4B6 !important; } .home8 .m20 .h9-quit.armed { color: #FF8A75 !important; }
+.m20 button:focus-visible { outline: 3px solid #FFB463; outline-offset: 3px; }
+/* DEC-118: landscape only; held upright, the game waits behind this sheet */
+.turn20 { position: fixed; inset: 0; z-index: 999; display: grid; align-content: center; justify-items: center; gap: 28px; padding: 32px; text-align: center; color: var(--ink); background: var(--paper); outline: 0; }
+.turn20 svg { width: min(46vw, 320px); height: auto; } .turn20 h2 { margin: 0; font: 700 clamp(34px, 7vw, 56px)/1.1 var(--f-d); } .turn20 p { margin: 0; max-width: 26ch; font: 600 clamp(18px, 3vw, 24px)/1.4 var(--f-t); }
+/* DEC-118: shared games in Statistics */
+.st20-s { margin-top: 28px; padding: 22px 24px 12px; color: var(--ink); background: var(--yellow); } .st20-s h3 { margin: 0; font: 700 28px/1.1 var(--f-d); } .st20-s p { margin: 6px 0 14px; font-size: 16px; line-height: 1.4; }
+.st20-s ol { margin: 0; padding: 0; list-style: none; } .st20-s li { display: grid; grid-template-columns: 78px 22px auto minmax(0, 1fr); gap: 12px; align-items: center; min-height: 48px; border-top: 2px solid var(--ink); font-size: 16px; }
+.st20-s li i { width: 22px; height: 22px; } .st20-s li b { font: 700 19px/1.2 var(--f-d); } .st20-s li small { text-align: right; font-size: 14px; font-weight: 600; }
+/* DEC-119: the opening "Line, outline, body" */
+.d15 { cursor: pointer; background: var(--paper); } .d15 > svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.d15 path { fill: none; stroke: var(--ink); stroke-width: 1.3; } .d15 .d15-fill { fill: var(--paper); stroke: none; }
+.d15-sq rect { transform-box: fill-box; transform-origin: center; }
+.d15-net path, .d15-out { stroke-dasharray: 1 1; } .d15-map { transform-origin: 0 0; } .d15-src { transform-box: fill-box; transform-origin: center; stroke: var(--ink); stroke-width: 1.5; } .d15-city rect { transform-box: fill-box; transform-origin: center; }
+.d15-w { position: absolute; left: 230px; top: 58px; width: 720px; margin: 0; text-align: center; } .d15 .d15-w span { font: 500 52px/1 var(--f-d) !important; letter-spacing: 22px !important; margin-right: -22px; text-transform: uppercase; white-space: nowrap; color: var(--paper); }
+.d15-hint { position: absolute; left: 0; width: 100%; top: 776px; margin: 0; display: flex; gap: 26px; justify-content: center; align-items: center; font: 700 24px/1 var(--f-d); letter-spacing: 14px; text-indent: 14px; text-transform: uppercase; }
+.d15-hint::before, .d15-hint::after { content: ''; width: 62px; border-top: 2px solid var(--ink); }
+.d15-hint.on { animation: d15on 2.4s ease-in-out infinite; } @keyframes d15on { 50% { opacity: .4; } }
+.home8 .d15-go { position: absolute; left: 230px; top: 30px; width: 720px; height: 780px; padding: 0; background: none !important; } .home8 .d15-go:focus-visible { outline: 4px solid var(--blue); outline-offset: 4px; }
+
+/* GM-16: six plants on sale stand in two rows. The market takes the room two rows need and gives it back first: the bid banner is never cut */
+.screen.ph-auction .dec > .mk-now:has(.mk:nth-child(5)) { flex: 0 1 300px; min-height: 160px; max-height: 300px; grid-auto-rows: minmax(0, 1fr); }
+/* Build: no dead key while nothing is chosen; the build key rises from the bottom edge once a city is picked */
+/* fuel moves between your own plants: filled slots are grips, the plants answer */
+.screen .mine-r .po-sl i.on, .screen .ws13-sl i.on { position: relative; cursor: grab; touch-action: none; }
+.screen .mine-r .po-sl i.on::after, .screen .ws13-sl i.on::after { content: ''; position: absolute; inset: -8px -2px; }
+.screen .xf-src { box-shadow: inset 0 0 0 3px var(--ink) !important; }
+.screen .xf-ok { position: relative; box-shadow: 0 0 0 4px var(--yellow), inset 0 0 0 2px var(--ink) !important; cursor: pointer; }
+.screen .xf-no { position: relative; filter: grayscale(.8); opacity: .6; }
+.xf-b { position: absolute; top: 4px; right: 4px; z-index: 3; padding: 2px 7px; background: var(--ink); color: var(--white); font: 700 13px/1.3 var(--f-d); pointer-events: none; }
+.xf-ok > .xf-b { background: var(--yellow); color: var(--ink); }
+.xf-bar { position: absolute; z-index: 45; display: flex; align-items: center; gap: 8px; padding: 4px 6px 4px 12px; background: var(--ink); color: var(--white); font: 700 15px var(--f-d); box-shadow: 4px 5px 0 rgba(22, 22, 22, .2); }
+.xf-bar button { width: 40px; height: 40px; background: var(--white); color: var(--ink); font: 700 18px var(--f-d); }
+.xf-bar .fuel { background: var(--white); }
+.xf-g { position: absolute; z-index: 50; transform: translate(-50%, -120%); pointer-events: none; background: var(--white); padding: 4px; box-shadow: 4px 6px 0 rgba(22, 22, 22, .25); }
+/* Bid up to: a third key while the figure stands above the next step; while the game bids for you, one way out */
+.screen.ph-auction .commit.three { grid-template-columns: 1fr 1.5fr 1.9fr; overflow: hidden; }
+.screen .commit.auto { grid-template-columns: minmax(0, 1fr) auto; align-items: stretch; }
+.screen .commit.auto .auto-stop { min-width: 120px; }
+.auto-say { margin: 0; display: grid; align-content: center; padding: 0 16px; min-height: 56px; background: var(--ink); color: var(--white); font: 700 18px var(--f-d); }
+
+/* DEC-136: the endgame. A 1180×820 stage like every screen: over the table for the notice, its own screen for the ending */
+.eg15 { position: absolute; left: 0; top: 0; z-index: 60; width: 1180px; height: 820px; overflow: hidden; touch-action: manipulation; }
+.eg15-end { position: relative; z-index: 2; } .eg15-box { position: relative; } .eg15-box canvas { display: block; width: 1180px; height: 820px; }
+.eg15-dlg { position: absolute; left: 44px; top: 322px; width: 400px; display: grid; gap: 14px; color: #161616; }
+.eg15-dlg h2 { margin: 0; font: 700 44px/.98 var(--f-d); text-transform: uppercase; text-wrap: balance; } .eg15-dlg p { margin: 0; font: 500 18px/1.4 var(--f-t); text-wrap: pretty; } .eg15-dlg p.nb { font-weight: 700; }
+.eg15-dlg ol { margin: 0; padding: 0; list-style: none; border-top: 2px solid currentColor; } .eg15-dlg li { display: grid; grid-template-columns: 30px 1fr; padding: 9px 0; border-bottom: 1px solid currentColor; font: 500 17px/1.3 var(--f-t); }
+.eg15-dlg .b { display: flex; gap: 12px; } .eg15-dlg button, .eg15-acts button, .eg15-skip { min-height: 52px; padding: 0 22px; border: 0; border-radius: 0; font: 700 18px/1 var(--f-d); color: #161616; background: #EEEDE8; box-shadow: inset 0 0 0 2px currentColor; cursor: pointer; }
+.eg15-dlg .b .go { flex: 1; min-height: 58px; font-size: 20px; background: #161616; color: #EEEDE8; box-shadow: none; }
+.eg15 button:active { transform: scale(.97); } .eg15 button:focus-visible { outline: 3px solid #161616; outline-offset: 2px; }
+.eg15-acts { position: absolute; left: 385px; top: 748px; display: flex; gap: 12px; } .eg15-acts .go { background: #161616; color: #EEEDE8; }
+.eg15-skip { position: absolute; right: 18px; bottom: 14px; min-height: 44px; font: 600 15px/1 var(--f-t); }
+.eg15-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+/* the last round: a company that has built for the last time has its colour drop over its card, with its city count */
+.bh4 .order li.lr15 { position: relative; } .lr15c { position: absolute; inset: 0; z-index: 3; display: flex; align-items: center; justify-content: center; gap: 6px; background: var(--c); color: var(--k); pointer-events: none; font: 700 15px/1 var(--f-d); }
+.lr15c b { font-size: 34px; line-height: 1; } .lr15c.drop { animation: lr15 .45s cubic-bezier(.7, 0, .2, 1) backwards; } @keyframes lr15 { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0); } }
+.lr15p { position: absolute; left: 14px; bottom: 14px; z-index: 5; padding: 10px 14px; background: #161616; color: #EEEDE8; font: 700 16px/1 var(--f-d); text-transform: uppercase; pointer-events: none; }
+@media (prefers-reduced-motion: reduce) { .lr15c.drop { animation: none; } }
+/* GM-42: the counter's digits. clip-path, not overflow, so the figure keeps its baseline */
+rl-d { display: inline-block; position: relative; clip-path: inset(0); }
+rl-s { position: absolute; left: 0; right: 0; top: 0; }
+rl-i { display: block; text-align: center; height: 1lh; }
+/* GM-47 (DEC-142): the figure and the three keys are four separate things; the keys are one family, +5 the yellow one */
+.screen .bid9 .b14-w { background: none !important; gap: 12px; }
+.screen .bid9 .b14-w .b14-v { background: var(--ink); color: var(--white); }
+.screen .bid9.lead .b14-w .b14-v { background: var(--red); }
+.screen .bid9 .b14-w .pm18 { gap: 6px; }
+.screen .bid9 .b14-w .pm18 .b-st { width: 56px; background: var(--white) !important; color: var(--ink) !important; box-shadow: inset 0 0 0 2.5px var(--ink); }
+.screen .bid9 .b14-w .pm18 .b-st.p5 { background: var(--yellow) !important; box-shadow: inset 0 0 0 2.5px var(--ink); }
+/* GM-39/40 (DEC-143): the uranium sale market, and the sell/hold question never under another block */
+.um19 { display: grid; gap: 6px; padding: 10px 12px; background: var(--white); border: 2px solid var(--ink); }
+.um19-h { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 8px; } .um19-h b { font: 700 17px var(--f-d); } .um19-h small { font-size: 12px; font-weight: 600; margin-left: auto; }
+.um19-r { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 3px; }
+.um19-r > span { display: grid; justify-items: center; gap: 2px; padding: 4px 0 2px; box-shadow: inset 0 0 0 1px var(--paper3); }
+.um19-r > span > span { display: flex; gap: 1px; } .um19-r i { display: block; line-height: 0; }
+.um19-r b { font-size: 13px; line-height: 1.2; }
+.um19-r > span.now { background: var(--yellow); box-shadow: inset 0 0 0 2.5px var(--ink); }
+.um19-r > span.nx { box-shadow: inset 0 0 0 2.5px var(--red); }
+.um19-f { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 6px; margin: 0; font-size: 13px; line-height: 1.3; } .um19-f b { font-size: 17px; } .um19-f i { font-style: normal; }
+/* while the sale question shows, the power screen tightens so nothing has to scroll: the chart folds to its total */
+/* GM-45 (DEC-144): one grid for the fuel screen. Every column runs from the same top line to the same bottom line, the
+   spare height goes into the fuel, plant and rival cards, and the keys span the whole desk. */
+.screen.ph-resources.rs19 .desk.ws13on > .commit { margin-right: 0; grid-template-columns: 330px minmax(0, 1fr); column-gap: 52px; }
+.screen.ph-resources.rs19 .desk.ws13on > .commit.one { grid-template-columns: minmax(0, 1fr); }
+.screen.ph-resources.rs19 .desk.ws13on > .dec > .r14-main { align-self: stretch; min-height: 0; }
+.screen.ph-resources.rs19 .desk.ws13on .ws13 { flex: 1 0 auto; align-items: stretch; }
+.screen.ph-resources.rs19 .desk.ws13on .ws13-col { justify-content: flex-start; }
+.screen.ph-resources.rs19 .desk.ws13on .ws13-r { flex: 1 0 auto; display: flex; flex-direction: column; justify-content: space-between; }
+.screen.ph-resources.rs19 .desk.ws13on .ws13-p { flex: 1 0 auto; max-height: 220px; }
+.screen.ph-resources.rs19 .desk.ws13on .ws13-pb { justify-content: space-between; }
+.screen.ph-resources.rs19 .desk.ws13on .ws13-pc > .cd16 { margin-top: auto; }
+.screen.ph-resources.rs19 .desk.ws13on > .dec { grid-template-rows: minmax(0, 1fr); }
+.screen.ph-resources.rs19 .desk > .dec > .rv-strip.rs14 { align-self: stretch; min-height: 0; }
+.screen.ph-resources.rs19 .desk.ws13on > .dec > .rv-strip.rs14 { height: 100%; overflow: hidden auto; scrollbar-width: none; }
+.screen.ph-resources.rs19 .desk .rs14.rv-strip > .rs6-c { flex: 1 0 auto; grid-template-rows: auto minmax(0, 1fr); }
+.screen.ph-resources.rs19 .desk .rs14.rv-strip .rs6-p { grid-auto-rows: minmax(24px, 1fr); max-height: 140px; } /* plant rows start at 24px and share only the spare height (up to 44px), so the rivals fit without scrolling */
+.ord19 { position: relative; display: inline-grid; place-items: center; width: 20px; height: 20px; flex: none; background: var(--ink); color: var(--white); font: 700 12px/1 var(--f-b, 'Barlow', sans-serif); font-style: normal; font-variant-numeric: tabular-nums; }
+.rs6-c > .ord19 { position: absolute; top: 0; left: 0; z-index: 1; }
+.cash19 > .ord19 { position: absolute; top: 0; left: 0; z-index: 2; }
+.rs6-c { position: relative; }
+
+/* user, 15 Dec: Resources summary as a side panel; the map stays beside it (class set by finish() in screen.js) */
+.screen.ph-resources.fsum { transition: grid-template-columns .5s cubic-bezier(.2, 0, 0, 1); }
+.screen.ph-resources.fsum .dec { grid-template-columns: minmax(0, 1fr); }
+.screen.ph-resources.fsum .map15b { display: none; }
+.screen.ph-resources.fsum .d-head { padding-right: 0; }
+@media (prefers-reduced-motion: reduce) { .screen.ph-resources.fsum { transition: none; } }
+/* GM-37: six marks at full size are wider than the poster's text column, which then grows over the phase sign */
+.gate7 .g-o6:has(> .g-p6:nth-child(11)) { gap: 4px; }
+.gate7 .g-o6:has(> .g-p6:nth-child(11)) .g-ar svg { display: block; width: 28px; }
+/* GM-74: six seats leave 79 px a card; three- and four-figure cash has to fit inside it */
+.bh9 .order[data-n="6"] li:not(.menu-li) .pl.pl { column-gap: 3px; padding-left: 4px; padding-right: 3px; }
+.bh9 .order[data-n="6"] li:not(.menu-li) .pl.pl .mark { font-size: 28px; }
+.bh9 .order[data-n="6"] li:not(.menu-li) .pl.pl .pl-s .pl-cash { font-size: 13px; letter-spacing: -.03em; }
+/* GM-69: payday ledger */
+.pd19 { margin: 14px 0; }
+.pd19 h3 { margin: 0 0 8px; font: 700 20px/1 var(--f-d); }
+.pd19 ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+.pd19 li { display: flex; align-items: center; gap: 12px; min-height: 40px; padding: 0 12px; background: var(--white); box-shadow: inset 0 0 0 1.5px var(--paper3); font: 600 17px/1 var(--f-d); transition: background .24s cubic-bezier(.2, 0, 0, 1); }
+.pd19 li i { width: 22px; height: 22px; flex: none; box-shadow: inset 0 0 0 1.5px var(--ink); }
+.pd19 li em { font: 700 11px/1 var(--f-d); font-style: normal; padding: 4px 6px; background: var(--ink); color: var(--white); }
+.pd19 li b { margin-left: auto; font-size: 20px; font-variant-numeric: tabular-nums; }
+.pd19 li.now { background: var(--yellow); box-shadow: inset 0 0 0 2px var(--ink); }
+/* GM-07: the exploded city in How to play */
+.h19-ex { display: grid; grid-template-columns: 190px 1fr; grid-template-rows: 1fr 1fr; gap: 0 20px; align-items: center; width: 100%; margin: 18px 0; padding: 14px 18px; text-align: left; color: var(--ink); background: var(--white); border: 0; box-shadow: inset 0 0 0 1.5px var(--paper3); cursor: pointer; }
+.h19-ex svg { grid-row: 1 / 3; width: 190px; height: auto; }
+.h19-t { display: grid; gap: 4px; } .h19-t b { font: 700 18px/1.1 var(--f-d); } .h19-t span { font-size: 15px; line-height: 1.35; max-width: 30ch; }
+.h19-b { transition: transform .64s cubic-bezier(.7, 0, .2, 1); }
+.h19-g { opacity: 0; transition: opacity .3s; }
+.h19-ex.open .h19-b { transform: translateY(-66px); }
+.h19-ex.open .h19-g { opacity: 1; transition-delay: .3s; }
+@media (prefers-reduced-motion: reduce) { .h19-b, .h19-g { transition: none; } }
+
+/* bidding order: the seats a live auction goes round, beside the auction's title */
+.d-h.bo-h { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.bo { display: grid; gap: 3px; justify-items: end; flex: none; }
+.bo > span { font: 700 10px/1 Barlow, system-ui; letter-spacing: .12em; text-transform: uppercase; color: var(--ink, #161616); }
+.bo ol { display: flex; gap: 13px; list-style: none; margin: 0; padding: 4px; }
+.bo li { position: relative; display: grid; }
+.bo li + li::before { content: ''; position: absolute; left: -10px; top: 50%; width: 4px; height: 4px; border: solid var(--ink, #161616); border-width: 2px 2px 0 0; transform: translateY(-50%) rotate(45deg); opacity: .55; }
+.bo li.now { outline: 3px solid var(--ink, #161616); outline-offset: 1px; }
+.bo li.out > .mark { opacity: .28; }
+.bo li.out::after { content: ''; position: absolute; left: -2px; right: -2px; top: calc(50% - 1px); height: 2px; background: var(--ink, #161616); transform: rotate(-45deg); }
+
+/* DEC-170: the rivals' powering as a plan, in the home screen's map style (plan15.js) */
+.pv20 { position: absolute; inset: 0; pointer-events: none; background: #24587F; }
+.pv20 > svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.pv20-run.halo { opacity: .4; }
+.pv20-city { transform-box: view-box; }
+.pv20-city .glow { opacity: .42; }
+.pv20-c { position: absolute; right: 16px; bottom: 20px; display: flex; align-items: center; gap: 16px; padding: 8px 18px 8px 8px; background: #EEEDE8; color: #161616; border: 2px solid #161616; box-shadow: 6px 6px 0 #161616; }
+.pv20-c b { display: flex; align-items: center; gap: 7px; font-size: 26px; }
+.world.pv20on > :is(.regs, .names, .tags, .pins, .cam-ov) { visibility: hidden; }
+
+/* region names as map lettering: light, small, widely tracked caps between two hairline rules, on a paper halo so channels
+   pass behind the letters instead of through them. The left padding balances the trailing tracking */
+.reg { display: flex; align-items: center; gap: 10px; font-weight: 500; font-size: 11px; letter-spacing: .34em; color: var(--ink); text-shadow: 0 0 2px #EEE8DC, 0 0 3px #EEE8DC, 0 0 6px rgb(238 232 220 / .75); }
+.reg::before, .reg::after { content: ''; width: 22px; height: 1px; background: currentColor; opacity: .55; box-shadow: 0 0 2px #EEE8DC; }
+.reg::after { margin-left: -.34em; }
+
+/* DEC-172 (GM-77): a shape per company, over its buildings and in its mark */
+.shp77 { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+.shp77 i { position: absolute; left: 0; top: 0; margin: -20px 0 0 -8.5px; line-height: 0; }
+.shp77 .shp { stroke: #161616; stroke-width: 2.2; paint-order: stroke; stroke-linejoin: round; }
+.mark.mark-c { display: inline-grid; place-items: center; justify-content: center; align-items: center; } .mark.mark-c .shp { opacity: .9; }
+
+/* every key shows its whole label: German and armed labels wrap to two lines instead of being cut off (user, 16 Dec) */
+.commit .btn.ghost, .btn.brief13 { white-space: normal !important; line-height: 1.08; padding-inline: 10px !important; text-wrap: balance; overflow-wrap: break-word; hyphens: auto; }
+.commit .btn.ghost.armed16 { font-size: 17px !important; }
+.commit.endc:not(:has(.endph + .un18)) .endph, .commit.endc .endph { min-width: 0; }
+.commit.endc .endph b { white-space: normal !important; overflow-wrap: break-word; min-width: 0; }
+.screen.ph-auction .dec > .mk-now:has(.mk:nth-child(5)) .po .po-t { white-space: nowrap; letter-spacing: .04em; }
+
+/* statistics from the end screen: the home screen's sheet, over the result */
+.eg15-stats.eg15-stats > * { pointer-events: auto; }
+.eg15-stats.eg15-stats { pointer-events: none; position: absolute; inset: 0; width: auto !important; height: auto !important; z-index: 20; background: none; text-align: left; }
+.st13-tabs { margin-bottom: 18px; }
+/* GM-97: the tutorial strip on the menu, for players who have not finished it */
+#frame .m20 > button.m20-tu { width: 100%; display: grid; gap: 4px; text-align: left; min-height: 64px; padding: 12px 20px; cursor: pointer; background: var(--yellow); color: var(--ink); box-shadow: inset 0 0 0 2.5px var(--ink), 4px 4px 0 var(--ink); } #frame .m20-tu b { font: 700 20px/1.1 var(--f-d, inherit); } #frame .m20-tu span { font: 500 15px/1.3 var(--f-t, inherit); }
+.h9-tut .h18-tut { justify-self: start; margin-top: 8px; min-height: 44px; padding: 0 16px; }
+/* promo picker, tidier: nothing absolute inside a card's top band (figure, kind, sign sit in their own cells), smaller cards, more air between them */
+.pc19-in { width: 900px; } .pc19-g { gap: 20px; padding: 18px 28px; }
+.pc19-c { position: relative; }
+.pc19-c .px16 .px-top { position: static; display: flex; align-items: baseline; gap: 10px; height: auto; min-height: 0; padding: 12px 52px 12px 12px; }
+.pc19-c .px16 .px-fig, .pc19-c .px16 .px-y { position: static; }
+.pc19-c .px16 .px-fig, .pc19-c .px16 .px-fig.sm { font-size: 24px; } .pc19-c .px16 .px-y { font-size: 11px; }
+.pc19-c .px16 .px-pl, .pc19-c .px16 .px-w { display: none; } /* calm picker: the sign and the timing sentence stay on the drawn card */
+.pc19 .pc19-c .px-n { font-size: 17px; margin: 4px 12px 0; } .pc19 .pc19-c .px-t { font-size: 13px; margin: 0 12px; }
+/* in or out is one square in the band's corner: ticked or empty */
+.pc19 .pc19-c .pc19-t, .pc19 .pc19-c[aria-pressed="false"] .pc19-t { position: absolute; top: 12px; right: 12px; width: 24px; height: 24px; padding: 0; font-size: 0; background: var(--paper); box-shadow: inset 0 0 0 2px var(--ink); }
+.pc19 .pc19-c[aria-pressed="true"] .pc19-t { background: var(--ink); } .pc19-c[aria-pressed="true"] .pc19-t::after { content: ''; position: absolute; left: 8px; top: 4px; width: 5px; height: 11px; border: solid var(--paper); border-width: 0 3px 3px 0; transform: rotate(45deg); }
+
+/* user 2026-12-17: tap-for-why. The order sentence on a company card, and the shut cities at the end of the build list */
+.cc6-o { display: flex; gap: 10px; align-items: flex-start; margin: 10px 0 0; padding: 8px 10px; background: rgba(22,22,22,.06); font-size: 13px; line-height: 1.35; } .cc6-o b { flex: none; display: grid; place-items: center; width: 24px; height: 24px; background: var(--ink); color: var(--white); font-size: 14px; }
+.screen .op { padding: 4px 14px 4px 12px; } /* price and box stand clear of the row edge */
+.op.lk18 { opacity: .6; border-style: dashed; } .op.lk18 .op-i { font-size: 16px; }
+.nm7.lk18 { opacity: .7; } .st16[role=button], .budget { cursor: pointer; }
+/* future row: the four cards share ~100px each, a dual-fuel footer (2 coal or oil ▸ 2) was wider and ran into its neighbour */
+.mk-fr > .po { overflow: hidden; } .mk-fr > .po.tw16 { overflow: visible; }
+.mk-fr .po-foot { overflow: hidden; grid-template-columns: auto minmax(4px, 1fr) auto; gap: 2px; padding-left: 4px; padding-right: 4px; }
+.mk-fr .po-in, .mk-fr .po-out { gap: 2px; min-width: 0; } .mk-fr .po-in i { font-size: 9px; } .mk-fr .po-foot .fuel { width: 13px; height: 13px; flex: none; } .mk-fr .po-ar { min-width: 4px; flex-shrink: 1; }
+
+/* DEC-199 (S4): the switch pill grows with the houses it lights, in every row density */
+.screen.ph-power .pw15-sw { width: auto !important; font-size: 20px; } .screen.ph-power .dec:has(.pw-r:nth-child(3)) .pw15-sw, .screen.ph-power .dec:has(.um17) .pw15-sw { font-size: 15px; padding: 0 10px; gap: 3px; }
+
+/* DEC-204: your mat is a tray in every phase sunk below the desk (Mat Studio, option A): darker mineral ground, inner shadow, a lip in your company colour; the plants rest in a recessed row. The Resources band (m19) keeps its thin height: lip and padding shrink, the plant chips are not recessed. */
+.screen .you { margin-top: 10px; padding: 12px; border-top: 6px solid var(--mc, var(--ink)); background: var(--paper3, #D5D1C6); box-shadow: inset 0 5px 10px rgba(0, 0, 0, .22), inset 0 0 0 1px rgba(0, 0, 0, .12); }
+.screen .you .mine-r { box-sizing: border-box; padding: 5px; gap: 6px; background: var(--paper2, #E3E0D7); box-shadow: inset 0 2px 5px rgba(0, 0, 0, .28); }
+.screen.ph-auction .you .mine-r { height: 116px; } .screen.ph-auction .you .mine-r .po.empty { height: 106px; }
+
+.screen .m19 .you { margin-top: 4px; padding: 6px 8px; border-top-width: 4px; }
+.screen .m19 .you > .mine-r:not(.pop19) { padding: 0; background: none; box-shadow: none; }
+
+/* GM-120: bidding order opens the seating around the table */
+.d-h.bo-h { position: relative; } button.bo { background: none; border: 0; padding: 0; cursor: pointer; font: inherit; color: inherit; }
+button.bo:focus-visible { outline: 3px solid var(--ink, #161616); outline-offset: 3px; }
+.bo-pop { position: absolute; z-index: 30; left: 0; right: 0; top: calc(100% + 6px); }
+.bo-pop[hidden] { display: none; }
+.bo-pop p { margin: 0 0 8px; font: 600 13px/1.3 Barlow, system-ui; opacity: .85; }
+.bo-pop li.now { outline: 3px solid #F1BE00; outline-offset: -3px; } .bo-pop li.out { opacity: .45; }
+.bo-pop b { font: 700 13px Futura, Jost, sans-serif; } .bo-pop small { font: 700 10px Barlow, sans-serif; letter-spacing: .1em; text-transform: uppercase; color: #F1BE00; }
+
+/* GM-121 (DEC-204 extended): in the fuel shop your mat is the plant column: it is sunk below the desk like the tray in the other phases (ground, inner shadow, a lip in your company colour); the plant cards sit in it. */
+.screen.ph-resources .desk.ws13on .ws13-pc { box-sizing: border-box; padding: 10px; gap: 8px; border-top: 6px solid var(--mc, var(--ink)); background: var(--paper3, #D5D1C6); box-shadow: inset 0 5px 10px rgba(0, 0, 0, .22), inset 0 0 0 1px rgba(0, 0, 0, .12); }
+.screen.ph-resources .desk.ws13on .ws13-pc > .ws13-p { box-shadow: 0 3px 0 rgba(0, 0, 0, .16), 0 5px 7px rgba(0, 0, 0, .18); }
+
+/* GM-122: stored fuel on your plants is a pressed-in object, lit from the top left, in a recessed socket (Power Studio concept C token: coal cube, oil disc; garbage bale and uranium rod keep their own shapes). */
+.screen .mine-r .po-sl i { background: var(--paper2, #E3E0D7); box-shadow: inset 0 2px 3px rgba(0, 0, 0, .3), inset 0 0 0 1px rgba(0, 0, 0, .1); }
+.screen .mine-r .po-sl i.on[data-r] { box-shadow: inset 1px 1px 0 rgba(255, 255, 255, .45), inset -2px -2px 3px rgba(0, 0, 0, .45), 1px 2px 3px rgba(0, 0, 0, .45); transform: translateY(-1px); border-radius: 3px; }
+.screen .mine-r .po-sl i.on[data-r] svg { filter: drop-shadow(0 1px 0 rgba(255, 255, 255, .25)); }
+.screen .mine-r .po-sl i.on[data-r="coal"] { background: linear-gradient(135deg, #6a6a6a 0, #2a2a2a 45%, #0f0f0f); }
+.screen .mine-r .po-sl i.on[data-r="oil"] { background: radial-gradient(circle at 35% 30%, #5a86d6, #1E4D9F 55%, #0f2a5c); border-radius: 50%; }
+.screen .mine-r .po-sl i.on[data-r="garbage"] { background: linear-gradient(135deg, #FFDD55, #F1BE00 50%, #B88F00); }
+.screen .mine-r .po-sl i.on[data-r="uranium"] { background: radial-gradient(circle at 35% 30%, #F0705E, #D7301F 55%, #7E160B); border-radius: 40% 40% 3px 3px; }
+.screen .mine-r .po-sl i.on[data-r] svg.fuel { width: 76%; height: 76%; }
+
+/* GM-123: the market banner shows what a shortage or surplus card did */
+.mk9-r { position: relative; } .mk9-imp { position: absolute; right: 0; top: -2px; padding: 2px 8px; font: 700 15px/1.2 var(--f-d, Futura, sans-serif); background: var(--ink, #161616); color: #fff; animation: mk9imp .5s cubic-bezier(.3, 1.4, .5, 1) .45s backwards; }
+.mk9-r.imp-up .mk9-imp { background: var(--green, #1F7A4D); } .mk9-r.imp-dn .mk9-imp { background: var(--red, #D7301F); }
+.mk9-r.imp-up, .mk9-r.imp-dn { box-shadow: 0 0 0 4px var(--yellow, #F1BE00); background: var(--white, #fff); }
+.mk9-lad i { position: relative; } .mk9-lad i.ghost { pointer-events: none; display: grid; place-items: center; }
+@keyframes mk9imp { from { transform: scale(.4); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .mk9-imp { animation: none; } }
+.screen .mine-r .po-sl i.on[data-r="uranium"] { border-radius: 8px 8px 3px 3px; } .screen .mine-r .po-sl i.on[data-r="uranium"] svg { display: none; }
+.screen .mine-r .po-sl i.on[data-r="uranium"]::after { content: ''; position: absolute; left: 3px; right: 3px; top: 55%; height: 2px; background: rgba(238, 237, 232, .85); }
+
+/* Your mat strip in a rival's fuel turn is sized by its content (it was a fixed 46px row, so the cash tile and plants hung out below the screen). The bid bar never shrinks below its content and is never cut by the mat. */
+.screen .bid9, .screen .bid9.live { flex: none; height: auto; min-height: 72px; overflow: visible; }
+
+/* GM-124: a taller mat (promo chips, more plants) must never squeeze the bid bar. The desk row keeps the market's minimum height; the mat gives way instead (its slot row shrinks, never the bid). */
+.screen.ph-auction .desk { grid-template-rows: auto minmax(344px, 1fr) minmax(0, auto) auto; }
+.screen.ph-auction .you { min-height: 0; overflow: hidden; display: flex; flex-direction: column; } /* was a fixed 3-row grid: the promo-chip child pushed the plant row into the 0px row */
+.screen.ph-auction .you > * { flex: none; }
+/* DEC-216: in the auction the chips live in the mat's name line, so the mat is always header + plant row, whatever the company owns */
+.screen.ph-auction .you .mat-id { min-width: 0; } .screen.ph-auction .you .mat-id b, .screen.ph-auction .you .mat-id small { flex: none; } .screen.ph-auction .you .mat-id > .pxc16 { flex: 0 1 auto; flex-wrap: nowrap; min-width: 0; margin: 0 0 0 4px; align-self: center; overflow: hidden; }
+.screen.ph-auction .you .mat-id .pxc16 li button { min-height: 28px; } .screen.ph-auction .you .mat-id .pxc16 li button > span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 150px; }
+.screen.ph-auction .you .mat-id .pxc16:has(li:nth-child(3)) button > span { display: none; }
+.screen.ph-auction .you .mine-r { height: auto; flex: 0 1 116px; min-height: 0; }
+.screen.ph-auction .you .mine-r .po.empty { height: auto; min-height: 0; }
+/* DEC-211 (Buy Trace Studio, C + D): your purchase is one followable event. The desk steps back, the card and your slot are bracketed and labelled, the payment flies from your cash to the card, the card is carried at full size; NEW stays on the plant. */
+.buy21-scrim { position: absolute; inset: 0; z-index: 14; background: rgba(238, 237, 232, .74); pointer-events: none; }
+.buy21-br { position: absolute; z-index: 16; box-sizing: border-box; border: 4px solid var(--c, var(--red)); pointer-events: none; }
+.buy21-pill { position: absolute; z-index: 17; background: var(--ink); color: var(--white); font: 700 10px/1 var(--f-b, 'Barlow', sans-serif); letter-spacing: .14em; text-transform: uppercase; padding: 4px 7px; white-space: nowrap; pointer-events: none; }
+.buy21-coin { position: absolute; z-index: 45; width: 54px; height: 54px; margin: -27px 0 0 -27px; border-radius: 50%; background: var(--yellow); color: var(--ink); border: 3px solid var(--ink); display: grid; place-items: center; font: 700 16px/1 var(--f-d); pointer-events: none; }
+.mine-r .po .new21 { position: absolute; right: 0; top: 0; z-index: 3; padding: 3px 6px; background: var(--ink); color: var(--white); box-shadow: inset 0 3px 0 var(--mc, var(--red)); font: 700 9px/1 var(--f-b, 'Barlow', sans-serif); font-style: normal; letter-spacing: .14em; }
+
+/* DEC-215: the bidding order is a small white banner on the map, left of Market (auction bids only); the three map buttons make room and slide back when the bidding ends. The seating pop opens under it. */
+
+.fuel9.bo22[hidden] { display: none; }
+.screen .world.bo22on .fuel11:not(.race16):not(.rules17) { left: 86px; width: 136px; }
+.screen .world.bo22on .race16 { left: 230px; width: 116px; }
+.screen .world.bo22on .rules17 { left: 354px; width: 116px; }
+.world .fuel11 { transition: left .24s cubic-bezier(.16, 1, .3, 1), width .24s cubic-bezier(.16, 1, .3, 1); }
+
+@media (prefers-reduced-motion: reduce) { .world .fuel11 { transition: none; } }
+.screen .world.bo22on .fuel11 { gap: 6px; padding-right: 8px !important; } .screen .world.bo22on .fuel11 .f11-t b { font-size: 17px; letter-spacing: 0; }
+
+
+/* DEC-217 (Bidding Order Studio, C): compass disc. The button is a round ivory disc with a yellow needle that swings clockwise to the bidder; the panel hangs from an ink hinge bar and shows the table as a recessed ivory dish with solid tokens and a big needle. */
+.fuel9.bo22 { left: 12px; top: 12px; width: 60px; height: 60px; min-height: 0; padding: 0 !important; border-radius: 50%; display: block; background: #F6F4EC !important; box-shadow: 0 0 0 3px var(--ink), 0 5px 0 3px var(--ink), 0 10px 12px rgba(0,0,0,.28) !important; }
+.fuel9.bo22[hidden] { display: none; }
+.fuel9.bo22[aria-expanded="true"] { background: #F6F4EC !important; }
+.cp { position: relative; display: block; flex: none; color: var(--ink, #161616); }
+.fuel9.bo22 .cp { position: absolute; left: 3px; top: 3px; }
+.cp-rim { position: absolute; inset: 7px; border-radius: 50%; border: 2px dashed rgba(22,22,22,.25); pointer-events: none; }
+.cps { position: absolute; transform: translate(-50%, -50%); display: grid; justify-items: center; gap: 3px; text-align: center; font-style: normal; }
+.cps.out > .mark { filter: grayscale(1); opacity: .42; }
+.fuel9.bo22 .cps > .mark { box-shadow: 0 1px 0 rgba(0,0,0,.35); }
+.fuel9.bo22 .cps.now > .mark { outline: 2px solid var(--yellow, #F1BE00); outline-offset: 1px; z-index: 2; }
+.cp-n { position: absolute; left: 50%; top: 50%; width: 0; height: 0; transition: transform .6s cubic-bezier(.3, 1.35, .5, 1); pointer-events: none; }
+.cp-n::before { content: ""; position: absolute; left: -3px; top: -16px; width: 6px; height: 16px; background: var(--yellow, #F1BE00); clip-path: polygon(50% 0, 100% 100%, 0 100%); filter: drop-shadow(0 1px 0 var(--ink, #161616)); }
+.cp-n::after { content: ""; position: absolute; left: -4px; top: -4px; width: 8px; height: 8px; border-radius: 50%; background: var(--ink, #161616); }
+.cp-l .cp-n::before { left: -7px; top: -58px; width: 14px; height: 58px; } .cp-l .cp-n::after { left: -9px; top: -9px; width: 18px; height: 18px; }
+.cp-a { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.world > .bo-pop { left: 12px; right: auto; top: 90px; width: 296px; box-sizing: border-box; background: #F6F4EC; color: var(--ink, #161616); border: 3px solid var(--ink, #161616); padding: 22px 12px 14px; box-shadow: 0 10px 0 rgba(0,0,0,.3);
+  transform-origin: 50% 0; animation: bo-fold .42s cubic-bezier(.3, 1.35, .5, 1) both; }
+.world > .bo-pop.bo-still { animation: none; }
+.world > .bo-pop.bo-x { animation: bo-unfold .18s cubic-bezier(.4, 0, 1, 1) both; pointer-events: none; }
+.bo-pop::before { content: ""; position: absolute; left: -3px; right: -3px; top: -3px; height: 14px; background: var(--ink, #161616); }
+.bo-pop::after { content: ""; position: absolute; left: 14px; top: 2px; width: 5px; height: 5px; border-radius: 50%; background: var(--paper3, #D5D1C6); box-shadow: 254px 0 var(--paper3, #D5D1C6); }
+.bo-pop h3 { margin: 0 0 2px 4px; font: 700 20px/1 Futura, Jost, sans-serif; } .bo-pop p { margin: 0 0 6px 4px; font: 600 12px/1.3 Barlow, system-ui; color: var(--grey, #5F5B54); opacity: 1; }
+.bo-pop .cp-l { margin: 6px auto 4px; border-radius: 50%; background: var(--paper2, #E3E0D7); box-shadow: inset 0 0 0 3px var(--ink, #161616), inset 0 6px 12px rgba(0,0,0,.14); }
+.bo-pop .cps > .mark { box-shadow: 0 3px 0 rgba(0,0,0,.35), 0 6px 7px rgba(0,0,0,.2); }
+.bo-pop .cps b { font: 700 13px/1 Futura, Jost, sans-serif; background: #F6F4EC; padding: 2px 5px; color: var(--ink, #161616); }
+.bo-pop .cps small { font: 700 9px/1 Barlow, sans-serif; letter-spacing: .14em; text-transform: uppercase; color: var(--grey, #5F5B54); }
+.bo-pop .cps.now small { background: var(--yellow, #F1BE00); color: var(--ink, #161616); padding: 2px 4px; }
+.bo-pop .cps.out b { opacity: .45; text-decoration: line-through; }
+.bo-pop .cps.opener small::before { content: "\2691  "; }
+@keyframes bo-fold { from { transform: perspective(900px) rotateX(-96deg); opacity: 0; } 25% { opacity: 1; } to { transform: perspective(900px) rotateX(0); opacity: 1; } }
+@keyframes bo-unfold { to { transform: perspective(900px) rotateX(-96deg); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .world > .bo-pop, .world > .bo-pop.bo-x { animation: none; } .world > .bo-pop.bo-x { opacity: 0; } .cp-n { transition: none; } }
+/* GM-140: in a row of 5-6 plants the fuel label is wider than the free corner, so the artwork stops above it instead of running underneath */
+.screen.ph-auction .dec > .mk-now:has(.mk:nth-child(5)) .po-top .motif { height: calc(100% - 22px); }
