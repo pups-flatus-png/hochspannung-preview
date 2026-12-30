@@ -21,3 +21,5 @@ button { font: inherit; color: inherit; border: 0; border-radius: 3px; backgroun
 table { border-collapse: collapse; width: 100%; } td, th { text-align: right; padding: 6px 8px; border-bottom: 1px solid #b9b19e; font-size: 18px; } th { font-size: 15px; } td:nth-child(2), td:first-child { text-align: left; } td i { margin-right: 10px; } .du td { background: #fff; font-weight: 700; } ul { margin: 0; padding: 0; list-style: none; } .zahlen { display: flex; gap: 40px; } .zahlen b { display: block; font-size: 44px; line-height: 1; }
 @media (max-height: 860px) { .aufbau { padding: 10px 16px !important; } .aufbau h2 { margin: 5px 0 3px; font-size: 15px; } .aufbau .g { gap: 6px; } .aufbau .karten button, .aufbau .drei button { min-height: 36px; font-size: 15px; } .aufbau button { min-height: 40px; } .aufbau h1 { font-size: 26px; } .aufbau .ja { min-height: 46px; } .stufen { gap: 10px 24px; font-size: 16px; } #blatt section { padding: 18px; } }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+
+.bauschild i { display: grid; place-content: center; height: 100%; font-style: normal; font-size: 18px; white-space: nowrap; overflow: clip; }
